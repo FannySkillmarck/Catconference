@@ -1,0 +1,249 @@
+@charset "UTF-8";
+:root {
+  color-scheme: light dark;
+  --bg: #eef0fb;
+  --yta: #fff;
+  --text: #23204a;
+  --accent: #b3245a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17152e;
+    --yta: #26234a;
+    --text: #f1efff;
+    --accent: #ff8fb3;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+h1, h2, h3, .pris {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 15vw, 9rem);
+  margin: 1rem 0 0;
+}
+
+h2 {
+  font-size: 2.5rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem;
+  background: var(--yta);
+}
+nav > a {
+  text-decoration: none;
+  font-weight: 700;
+}
+nav > a:hover, nav > a:focus-visible {
+  text-decoration: underline;
+}
+
+header, section, footer {
+  max-width: 68rem;
+  margin: auto;
+  padding: 3rem 1.25rem;
+}
+
+section {
+  scroll-margin-top: 3.5rem;
+}
+
+header {
+  text-align: center;
+}
+
+.knapp {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.ogon {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+.ogon span {
+  position: relative;
+  width: 6rem;
+  height: 4rem;
+  border-radius: 80% 0;
+  background: #ffc83d;
+  animation: blinka 5s infinite;
+}
+.ogon span:last-child {
+  border-radius: 0 80%;
+}
+.ogon span::after {
+  content: "";
+  position: absolute;
+  inset: 12% 43%;
+  border-radius: 50%;
+  background: #17152e;
+}
+
+@keyframes blinka {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ogon span {
+    animation: none;
+  }
+}
+.program {
+  list-style: none;
+  padding: 0;
+}
+.program > li {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem;
+}
+@media (min-width: 700px) {
+  .program > li {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+.program > li + li {
+  border-top: 2px solid var(--bg);
+}
+.program > li:nth-child(odd) {
+  background: var(--yta);
+}
+.program > li[data-typ=paus] {
+  border-left: 0.5rem solid #ffc83d;
+}
+.program time {
+  font: 800 1.5rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--accent);
+}
+.program p {
+  margin: 0;
+}
+.program .namn {
+  font-weight: 700;
+}
+
+.galleri, .biljetter {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.talare {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border-radius: 6rem 6rem 1rem 1rem;
+  background: var(--yta);
+}
+.talare > span {
+  font-size: 6rem;
+}
+.talare .info {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  background: var(--text);
+  color: var(--bg);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.talare .info a {
+  color: inherit;
+}
+.talare .info a:focus-visible {
+  outline-color: currentColor;
+}
+.talare:hover .info, .talare:focus-within .info {
+  opacity: 1;
+}
+
+.biljetter article {
+  background: var(--yta);
+  padding: 1.5rem;
+  border: 2px dashed var(--accent);
+}
+.biljetter .pris {
+  font-size: 2rem;
+}
+.biljetter ul {
+  list-style: none;
+  padding: 0;
+}
+.biljetter li::before {
+  content: "🐾 ";
+}
+
+.info-sektion {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 700px) {
+  .info-sektion {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+.info-sektion img {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+a[href^="mailto:"]::before {
+  content: "✉ ";
+}
+
+footer {
+  text-align: center;
+}
